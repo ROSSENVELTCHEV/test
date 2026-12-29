@@ -103,7 +103,8 @@ jobs:
 
       - name: Push chart to GHCR
         run: |
+          OWNER=$(echo "${{ github.repository_owner }}" | tr '[:upper:]' '[:lower:]')
           for pkg in ./packages/*.tgz; do
             echo "--- pushing $pkg"
-            helm push "$pkg" oci://ghcr.io/${{ github.repository_owner }}/charts
+            helm push "$pkg" oci://ghcr.io/${OWNER}/charts
           done
